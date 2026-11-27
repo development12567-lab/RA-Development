@@ -1,0 +1,6 @@
+Options -Indexes
+<FilesMatch "^(config\.php|setup\.php)$">
+  <IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+  </IfModule>
+</FilesMatch>
