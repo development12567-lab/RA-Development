@@ -131,7 +131,7 @@ $setupNeeded = !is_file(data_file('admin'));
     <div class="panel-title"><div><p class="eyebrow">ORDERS</p><h2>Bestellingen</h2></div></div>
     <?php if (!$orders): ?><p class="empty-state">Er zijn nog geen bestellingen.</p><?php else: ?>
     <div class="table-wrap"><table><thead><tr><th>Order</th><th>Klant</th><th>Producten</th><th>Totaal</th><th>Status</th></tr></thead><tbody>
-    <?php foreach (array_reverse($orders) as $o): ?><tr><td>#<?= e($o['id']) ?><small><?= e($o['date']) ?></small></td><td><?= e($o['name']) ?><small><?= e($o['email']) ?></small></td><td><?= e(implode(', ', array_column($o['items'], 'name'))) ?></td><td><?= money($o['total']) ?></td><td><span class="status-pill"><?= e($o['email_status'] ?? 'Ontvangen') ?></span></td></tr><?php endforeach; ?>
+    <?php foreach (array_reverse($orders) as $o): ?><tr><td>#<?= e($o['id']) ?><small><?= e($o['date']) ?></small></td><td><?= e($o['name']) ?><small><?= e($o['email']) ?></small></td><td><?= e(implode(', ', array_column($o['items'], 'name'))) ?></td><td><?= money($o['total']) ?></td><td><span class="status-pill"><?= e($o['email_status'] ?? 'Ontvangen') ?></span><?php if (empty($o['delivered'])): ?><form method="post" action="fulfill.php" onsubmit="return confirm('Heb je de betaling gecontroleerd en wil je de downloadlinks versturen?')"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="order_id" value="<?= e($o['id']) ?>"><button class="text-button" type="submit">Verstuur download</button></form><?php else: ?><small>Download verzonden</small><?php endif; ?></td></tr><?php endforeach; ?>
     </tbody></table></div><?php endif; ?>
   </section>
 <?php endif; ?>
