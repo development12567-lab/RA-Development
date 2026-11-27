@@ -21,7 +21,8 @@ Een monochrome PHP-webshop voor digitale FiveM-scripts. De website gebruikt JSON
 
 ## Belangrijk over e-mail en GoFile
 - De klant krijgt een ontvangstbevestiging; de beheerder krijgt een nieuwe-order e-mail als mail correct is ingesteld.
-- Downloadlinks worden niet automatisch naar de klant gemaild. Controleer eerst de betaling en stuur de link daarna zelf vanuit het dashboard/de ingestelde supportmail. Dit voorkomt dat onbetaalde bestellingen automatisch toegang krijgen.
+- Controleer de betaling zelf. Klik daarna bij de betreffende order in het dashboard op **Verstuur download**. De opgeslagen GoFile-links van de bestelde producten worden dan per e-mail aan de klant verstuurd en de order wordt als geleverd gemarkeerd.
+- Er is geen betaalprovider gekoppeld. De webshop kan dus niet zelfstandig vaststellen of een betaling is voldaan.
 - Er zit nog geen betaalprovider in. De checkout is een bestelverzoek en geen online betaling.
 - Voor betrouwbare bezorging configureer je SMTP via een betrouwbare mailprovider of laat je hosting SMTP aanbieden.
 
